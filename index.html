@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<title>For Yaya ❤️</title>
+<style>
+body{margin:0;cursor:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><text y="24" font-size="24">💖</text></svg>') 16 16, auto;font-family:Arial,sans-serif;overflow:hidden;background:linear-gradient(135deg,#0f0f12,#1a1020,#2a1035,#120b18);background-size:400% 400%;animation:bgmove 12s ease infinite;color:#f8d7ff;text-align:center;height:100vh}
+.container{position:relative;z-index:2;padding:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;transition:transform .2s ease-out;transform-style:preserve-3d;will-change:transform}
+img{width:240px;height:240px;transition:transform .2s ease-out;border-radius:50%;object-fit:cover;border:5px solid #fff;box-shadow:0 15px 40px rgba(0,0,0,.28),0 0 25px rgba(255,255,255,.5)}
+h1{font-size:3rem;margin:15px 0;text-shadow:0 0 20px rgba(255,120,220,.7)}
+p{font-size:1.2rem;margin:10px 0}
+#text{max-width:800px;font-size:1.25rem;line-height:1.6;padding:15px;background:rgba(255,255,255,.08);backdrop-filter:blur(6px);border-radius:20px}
+button{margin-top:20px;transition:.3s all ease;padding:14px 28px;border:none;border-radius:999px;background:#f8d7ff;color:#1a1020;font-size:1.1rem;font-weight:bold;cursor:pointer;box-shadow:0 10px 25px rgba(0,0,0,.2)}
+button:hover{transform:scale(1.08) rotate(-2deg);box-shadow:0 15px 30px rgba(0,0,0,.25)}
+.heart{position:fixed;top:-20px;font-size:24px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+.glow{animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.04)}} @keyframes bgmove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.star{position:fixed;width:3px;height:3px;background:#ffd6fa;border-radius:50%;opacity:.8;animation:twinkle 2s infinite alternate}@keyframes twinkle{from{opacity:.2;transform:scale(1)}to{opacity:1;transform:scale(2)}}</style>
+</head>
+<body><div id='loader' style='position:fixed;inset:0;background:#09070d;display:flex;align-items:center;justify-content:center;z-index:9999;font-size:2.2rem;color:#f8d7ff;letter-spacing:2px'>For Yaya 💖</div>
+<div class='container' style='backdrop-filter:blur(14px);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:28px;box-shadow:0 20px 60px rgba(0,0,0,.35),0 0 30px rgba(255,80,180,.08)'><div id='moon' style='position:fixed;top:40px;right:60px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,#fff,#cfc);box-shadow:0 0 35px rgba(255,255,255,.5);z-index:1'></div>
+<h1 class='glow'>For My Love Yaya ❤️</h1>
+<img id='slide' src='her.jpeg' alt='Yaya'>
+<p id='quote'>You are the most beautiful part of my life 💖</p>
+<div id='text'></div>
+<button onclick='startAll()'>Click Me 💌</button><button onclick='surprise()' style='margin-left:10px'>Secret 💖</button>
+</div>
+<audio id='music' loop>
+<source src='song.mp3' type='audio/mpeg'>
+</audio>
+<script>
+document.addEventListener('mousemove',e=>{const x=(e.clientX/window.innerWidth-.5)*20;const y=(e.clientY/window.innerHeight-.5)*20;const c=document.querySelector('.container');if(c){c.style.transform=`translate(${x/3}px,${y/3}px)`;}const img=document.querySelector('#slide');if(img){img.style.transform=`translate(${x/2}px,${y/2}px) scale(1.03)`;}const moon=document.getElementById('moon');if(moon){moon.style.transform=`translate(${x}px,${y}px)`;}});
+
+const photos=['her.jpeg','her2.jpeg','her3.jpeg']; let p=0; function slideshow(){setInterval(()=>{p=(p+1)%photos.length;document.getElementById('slide').src=photos[p]},2500)} function stars(){for(let s=0;s<90;s++){let st=document.createElement('div');st.className='star';st.style.left=Math.random()*100+'vw';st.style.top=Math.random()*100+'vh';st.style.animationDuration=(1+Math.random()*3)+'s';document.body.appendChild(st)}}
+let msg=`My dearest Yaya 💖 Every day with you feels like a blessing I never knew I needed. You came into my life and filled it with happiness, warmth, and love in ways I can never fully explain. Your smile brightens my darkest days, your voice brings peace to my heart, and your presence makes everything feel beautiful. You are my happiness, my safe place, and the most precious part of my life. I love you today, tomorrow, and always ❤️`;
+let i=0;
+function type(){if(i<msg.length){document.getElementById('text').innerHTML+=msg.charAt(i);i++;setTimeout(type,35)}}
+function hearts(){let h=document.createElement('div');h.className='heart';h.innerHTML=Math.random()>.5?'💖':'❤️';h.style.left=Math.random()*100+'vw';h.style.animationDuration=(3+Math.random()*3)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),6000)}
+function fireworks(){for(let n=0;n<18;n++){let f=document.createElement('div');f.className='heart';f.innerHTML=['✨','🎆','💖','❤️'][Math.floor(Math.random()*4)];f.style.left='50vw';f.style.top='50vh';f.style.fontSize=(18+Math.random()*18)+'px';let x=(Math.random()*300-150),y=(Math.random()*300-150);f.animate([{transform:'translate(0,0)',opacity:1},{transform:`translate(${x}px,${y}px)`,opacity:0}],{duration:1200,easing:'ease-out'});document.body.appendChild(f);setTimeout(()=>f.remove(),1300)}let t=document.createElement('div');t.innerHTML='I Love You Yaya 💖';t.style.position='fixed';t.style.left='50%';t.style.top='50%';t.style.transform='translate(-50%,-50%)';t.style.fontSize='3rem';t.style.fontWeight='bold';t.style.textShadow='0 0 20px white';t.style.zIndex='99';document.body.appendChild(t);t.animate([{opacity:0,transform:'translate(-50%,-40%) scale(.6)'},{opacity:1,transform:'translate(-50%,-50%) scale(1)'},{opacity:0,transform:'translate(-50%,-60%) scale(1.2)'}],{duration:2200});setTimeout(()=>t.remove(),2200)}
+function petals(){setInterval(()=>{let r=document.createElement('div');r.className='heart';r.innerHTML='🌹';r.style.left=Math.random()*100+'vw';r.style.fontSize='22px';document.body.appendChild(r);setTimeout(()=>r.remove(),6000)},700)} function startAll(){document.getElementById('music').play();type();setInterval(hearts,220);fireworks();slideshow();stars();heartbeat();quotes();petals()}
+function heartbeat(){setInterval(()=>{document.querySelector('img').animate([{transform:'scale(1)'},{transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:900})},1200)} function quotes(){const q=['You are my forever 💖','My heart belongs to you ❤️','Every moment with you is magic ✨','You are my dream girl 😘'];let qi=0;setInterval(()=>{qi=(qi+1)%q.length;document.getElementById('quote').innerHTML=q[qi]},3000)} function surprise(){let s=document.createElement('div');s.innerHTML='You are my favorite miracle, Yaya 💖';s.style.position='fixed';s.style.inset='0';s.style.display='flex';s.style.alignItems='center';s.style.justifyContent='center';s.style.background='rgba(0,0,0,.65)';s.style.fontSize='2rem';s.style.zIndex='999';document.body.appendChild(s);s.onclick=()=>s.remove()} window.addEventListener('load',()=>{setTimeout(()=>{document.getElementById('loader').style.opacity='0';document.getElementById('loader').style.transition='1s';setTimeout(()=>document.getElementById('loader').remove(),1000)},1800)}) </script>
+</body>
+</html>
